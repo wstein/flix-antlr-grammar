@@ -8,7 +8,7 @@ Constraints such as duplicate modifiers, non-linear patterns and unknown annotat
 parse here and are rejected by a later validation pass, mirroring how the reference
 compiler separates `Parser2` from `Weeder2`.
 
-Parser rules: 93 · lexer rules: 135
+Parser rules: 95 · lexer rules: 135
 
 ## Parser rules
 
@@ -143,9 +143,8 @@ enumDeclaration
 
 ```antlr
 enumDeclarationTail
-    : ( LPAREN type ( COMMA type )* RPAREN )?
-derivations?
-( LBRACE enumCase* RBRACE )?
+    : LPAREN type ( COMMA type )* RPAREN derivations?
+    | derivations? ( LBRACE enumCase* RBRACE )?
     ;
 ```
 
@@ -238,7 +237,34 @@ effDeclaration
 
 ```antlr
 opDeclaration
-    : declPrefix DEF definitionName typeParams? formalParams? COLON typeAndEffect withClause?
+    : declPrefix DEF definitionName formalParams? COLON operationType withClause?
+    ;
+```
+
+### `operationType`
+
+```antlr
+operationType
+    : operationTypeOperators COLON kind
+    | operationTypeOperators
+    ;
+```
+
+### `operationTypeOperators`
+
+```antlr
+operationTypeOperators
+    : ( NOT | TILDE | RVNOT ) operationTypeOperators
+    | operationTypeOperators AND operationTypeOperators
+    | operationTypeOperators OR operationTypeOperators
+    | operationTypeOperators XOR operationTypeOperators
+    | operationTypeOperators AMPERSAND operationTypeOperators
+    | operationTypeOperators ( PLUS | MINUS ) operationTypeOperators
+    | operationTypeOperators RVAND operationTypeOperators
+    | operationTypeOperators ( RVADD | RVSUB ) operationTypeOperators
+    | <assoc=right> operationTypeOperators ARROW_WS typeOperators
+    | primaryType typeArgs+
+    | primaryType
     ;
 ```
 
