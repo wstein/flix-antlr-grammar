@@ -127,7 +127,18 @@
     "useList": "UsesOrImports.UseOrImportList",
     "useMany": "UsesOrImports.UseMany",
     "useName": "UsesOrImports.Alias",
-    "variableType": "Type.Variable"
+    "variableType": "Type.Variable",
+    "OperationAndType": "Type.Binary",
+    "OperationOrType": "Type.Binary",
+    "OperationXorType": "Type.Binary",
+    "OperationIntersectionType": "Type.Binary",
+    "OperationSumType": "Type.Binary",
+    "OperationRvAndType": "Type.Binary",
+    "OperationRvAddSubType": "Type.Binary",
+    "OperationArrowType": "Type.Binary",
+    "OperationUnaryType": "Type.Unary",
+    "OperationApplyType": "Type.Apply",
+    "OperationAscribeType": "Type.Ascribe"
   },
   "ignored": [
     "BlockPrimary",
@@ -196,7 +207,9 @@
     "useList",
     "useName",
     "usesOrImports",
-    "variableName"
+    "variableName",
+    "OperationPlainType",
+    "OperationSimpleType"
   ],
   "flatten": [
     "EffectAnnotatedType",

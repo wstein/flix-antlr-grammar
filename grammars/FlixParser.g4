@@ -107,9 +107,8 @@ enumDeclaration
     ;
 
 enumDeclarationTail
-    : ( LPAREN type ( COMMA type )* RPAREN )?
-      derivations?
-      ( LBRACE enumCase* RBRACE )?
+    : LPAREN type ( COMMA type )* RPAREN derivations?
+    | derivations? ( LBRACE enumCase* RBRACE )?
     ;
 
 // Deliberately permissive: the reference accepts `case A, B, C`, `case A, case B,`
@@ -160,7 +159,28 @@ effDeclaration
     ;
 
 opDeclaration
-    : declPrefix DEF definitionName typeParams? formalParams? COLON typeAndEffect withClause?
+    : declPrefix DEF definitionName formalParams? COLON operationType withClause?
+    ;
+
+// Parser2 rejects an effect annotation on an operation itself, while an arrow's
+// result may carry one. Nested primary types retain the normal type grammar.
+operationType
+    : operationTypeOperators COLON kind # OperationAscribeType
+    | operationTypeOperators            # OperationPlainType
+    ;
+
+operationTypeOperators
+    : ( NOT | TILDE | RVNOT ) operationTypeOperators                         # OperationUnaryType
+    | operationTypeOperators AND operationTypeOperators                         # OperationAndType
+    | operationTypeOperators OR operationTypeOperators                          # OperationOrType
+    | operationTypeOperators XOR operationTypeOperators                         # OperationXorType
+    | operationTypeOperators AMPERSAND operationTypeOperators                   # OperationIntersectionType
+    | operationTypeOperators ( PLUS | MINUS ) operationTypeOperators            # OperationSumType
+    | operationTypeOperators RVAND operationTypeOperators                       # OperationRvAndType
+    | operationTypeOperators ( RVADD | RVSUB ) operationTypeOperators            # OperationRvAddSubType
+    | <assoc=right> operationTypeOperators ARROW_WS typeOperators                 # OperationArrowType
+    | primaryType typeArgs+                                                     # OperationApplyType
+    | primaryType                                                               # OperationSimpleType
     ;
 
 // =====================================================================
