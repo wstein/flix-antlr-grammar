@@ -98,6 +98,19 @@ historical 0.79 measurement. The two reserved-`val` recovery identities remain a
 retired trait-law fixture out of the original 136, including its replacement.
 `remaining-divergences.json` records every remaining full-set divergence identity.
 
+## Flix 0.81 identity check
+
+`scripts/flix-spec-conformance-081.sh` checks the stable 0.81.0 data and runner
+against a separate identity set. The data digest is
+`5e95e6400e9c87193b46f32f9a45e468101390874d29f16f2b92e16a5051d098`; the runner digest is
+`548bd3520f0eeb3eb14f3798896e9032b4fca045c33fbaad1bdb050e182a32f7`.
+`FLIX_SPEC_081_DATA` and `FLIX_SPEC_081_RUNNER` may select local copies of these exact bytes.
+
+The current check fails on the unapproved `MissingBinaryOperator` shape. Its accepted
+identities comprise the existing 0.80 identities and the two individually approved
+0.81 recovery shapes in `approved-081-recovery.json`; the count and depth floors do
+not permit additional differences. The independent 0.80 gates remain in force.
+
 ## Projection and claim boundaries
 
 Labelled expression alternatives retain call roles, argument lists and synthetic

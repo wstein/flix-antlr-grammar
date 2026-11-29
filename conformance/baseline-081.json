@@ -1,0 +1,14 @@
+{
+  "version": "0.81.0",
+  "dataSha256": "5e95e6400e9c87193b46f32f9a45e468101390874d29f16f2b92e16a5051d098",
+  "runnerSha256": "548bd3520f0eeb3eb14f3798896e9032b4fca045c33fbaad1bdb050e182a32f7",
+  "fixtureRevision": "f2bbe194d7c2a09e2f6d16cba3a66040ef6d2b081deb5a8b3bdac2d72396411f",
+  "pinCommit": "f204e53fb337d3e2266eab7fefdcfd50e1eebe21",
+  "treeKindDigest": "d4ca310e5cdb474d3395cafa176e9e260bd51b4e50e8af99b47767554ce8eee3",
+  "tokenKindDigest": "b93d590501656a01874a2a1761a7d0b0cee9d993859c87099e9256adaa72be69",
+  "fixtures": 172,
+  "canonicalNodesExpected": 2466,
+  "baseline": 25,
+  "depthFloor": 67,
+  "legacyWalkDepthFloor": 94
+}
