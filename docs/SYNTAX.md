@@ -237,7 +237,7 @@ effDeclaration
 
 ```antlr
 opDeclaration
-    : declPrefix DEF definitionName formalParams? COLON operationType withClause?
+    : declPrefix DEF definitionName (typeParams INVALID_OPERATION_TYPE_PARAMETERS)? formalParams? COLON operationType withClause?
     ;
 ```
 

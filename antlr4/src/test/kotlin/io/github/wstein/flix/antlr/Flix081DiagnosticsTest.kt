@@ -29,6 +29,30 @@ class Flix081DiagnosticsTest {
     }
 
     @Test
+    fun illegalOperationParametersKeepFollowingStructure() {
+        val source = "eff E { def op[a](x: a): a def next(): Unit }"
+        val lexer = FlixLexer(CharStreams.fromString(source))
+        val tokens = CommonTokenStream(lexer)
+        val parser = FlixParser(tokens)
+        parser.removeErrorListeners()
+        val tree = parser.compilationUnit()
+        assertTrue(parser.numberOfSyntaxErrors > 0)
+        val operations =
+            tree
+                .declaration()
+                .single()
+                .effDeclaration()
+                .opDeclaration()
+        assertEquals(2, operations.size)
+        assertEquals("[a]", operations[0].typeParams().text)
+        assertEquals("(x:a)", operations[0].formalParams().text)
+        assertEquals("a", operations[0].operationType().text)
+        assertEquals("next", operations[1].definitionName().text)
+        tokens.fill()
+        assertTrue(tokens.tokens.none { it.type == FlixLexer.INVALID_OPERATION_TYPE_PARAMETERS })
+    }
+
+    @Test
     fun acceptsValidEnumAndOperationForms() {
         for (source in listOf(
             "enum E(Int32) with Eq",
