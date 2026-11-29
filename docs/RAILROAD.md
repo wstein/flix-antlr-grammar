@@ -80,8 +80,7 @@ typeOperators ::= ( NOT | TILDE | RVNOT ) typeOperators
     | typeOperators ( PLUS | MINUS ) typeOperators
     | typeOperators RVAND typeOperators
     | typeOperators ( RVADD | RVSUB ) typeOperators
-    | <assoc=right> typeOperators ARROW_WS typeOperators
-    | typeOperators BACKSLASH typeOperators
+    | <assoc=right> typeOperators ARROW_WS typeAndEffect
     | primaryType typeArgs+
     | primaryType ;
 ```

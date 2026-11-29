@@ -259,11 +259,10 @@ formalParam
 // does the expression table's; both are inverted.
 // =====================================================================
 
-// The CST stores a trailing effect outside the arrow chain. The reference
-// attaches it to the last unparenthesized arrow, or to the enclosing signature
-// when the type is not an arrow.
+// A type-and-effect group accepts one effect after the complete type. Arrow
+// results enter this rule recursively; other callers choose it explicitly.
 typeAndEffect
-    : type
+    : type ( BACKSLASH type )?
     ;
 
 type
@@ -283,8 +282,7 @@ typeOperators
     | typeOperators ( PLUS | MINUS ) typeOperators                       # EffectSumType
     | typeOperators RVAND typeOperators                                  # RvAndType
     | typeOperators ( RVADD | RVSUB ) typeOperators                       # RvAddSubType
-    | <assoc=right> typeOperators ARROW_WS typeOperators                 # ArrowType
-    | typeOperators BACKSLASH typeOperators                              # EffectAnnotatedType
+    | <assoc=right> typeOperators ARROW_WS typeAndEffect                 # ArrowType
     | primaryType typeArgs+                                              # ApplyType
     | primaryType                                                        # SimpleType
     ;
