@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "fixtureRevision": "f2bbe194d7c2a09e2f6d16cba3a66040ef6d2b081deb5a8b3bdac2d72396411f",
+  "scope": "Only the three new 0.81 recovery-shape differences; existing and other new divergences are not approved. This record does not replace or change the 0.80 gate.",
+  "divergences": [
+    {
+      "fixture": "declarations__effectful-operation.json",
+      "path": "fixtures/negative/declarations__effectful-operation.flix.Root[0].Decl.Effect[1]",
+      "expected": "4 children",
+      "actual": "3 children",
+      "reason": "arity"
+    },
+    {
+      "fixture": "declarations__enum-shorthand-with-body.json",
+      "path": "fixtures/negative/declarations__enum-shorthand-with-body.flix.Root[0]",
+      "expected": "3 children",
+      "actual": "2 children",
+      "reason": "arity"
+    },
+    {
+      "fixture": "declarations__operation-type-parameters-are-rejected.json",
+      "path": "fixtures/negative/declarations__operation-type-parameters-are-rejected.flix.Root[0].Decl.Effect[1]",
+      "expected": "4 children",
+      "actual": "1 children",
+      "reason": "arity"
+    }
+  ]
+}
