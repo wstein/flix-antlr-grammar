@@ -19,7 +19,7 @@ syntax. The compiler front end recognizes the declaration, but field references 
 later in the compiler; parsing is not a claim of usable static fields. The automated conformance
 gate and CI corpus remain pinned to 0.80, as described in [conformance](docs/CONFORMANCE.md).
 
-**Corpus parse rate: 100% of the syntactically valid corpus, the same on both targets.** The
+**Pinned 0.80 CI corpus parse rate: 100% of syntactically valid files on both targets.** The
 Flix repository ships deliberately-truncated fixtures for its own resiliency tests; those are
 excluded by name, and the gate fails if one of them ever parses, so the exclusion cannot go
 stale unnoticed. The rate is enforced by a ratcheting gate; see [Verification](#verification).
