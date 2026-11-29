@@ -171,27 +171,15 @@ object Projection {
             )
     }
 
-    /** An unparenthesized chain's last arrow owns the trailing effect. */
-    private fun attachArrowEffect(
-        arrow: Node,
-        effect: Node,
-    ): Node {
-        val children = arrow.children.toMutableList()
-        val result = children.lastOrNull()
-        if (result != null && result.kind in setOf("ArrowType", "OperationArrowType")) {
-            children[children.lastIndex] = attachArrowEffect(result, effect)
-        } else {
-            children += effect
-        }
-        return arrow.copy(stop = effect.stop, children = children)
-    }
-
     private fun node(
         ctx: ParserRuleContext,
         names: Array<String>,
     ): Node {
         if (ctx is FlixParser.UnascribedTypeContext) {
             return node(ctx.typeOperators(), names)
+        }
+        if (ctx is FlixParser.TypeAndEffectContext && ctx.BACKSLASH() == null) {
+            return node(ctx.type(0), names)
         }
         val rule = names[ctx.ruleIndex]
         val kind =
@@ -298,14 +286,10 @@ object Projection {
                     else -> null
                 }
             if (holeToken != null) n.children += Node("holeIdentifier", holeToken, holeToken)
-            // `a -> b \\ ef`: the reference folds the effect into Type.Binary; flatten alone
-            // would place the effect beside the arrow in the parent. Return the arrow so
-            // EffectAnnotatedType never reaches the flatten pass.
-            if (ctx is FlixParser.EffectAnnotatedTypeContext &&
-                n.children.size == 2 &&
-                n.children[0].kind == "ArrowType"
-            ) {
-                return attachArrowEffect(n.children[0], n.children[1])
+            // The effect parsed after an arrow result belongs to that arrow's result.
+            if (ctx is FlixParser.ArrowTypeContext && n.children.lastOrNull()?.kind == "typeAndEffect") {
+                val result = n.children.removeAt(n.children.lastIndex)
+                n.children.addAll(result.children)
             }
             val payload =
                 when (ctx) {

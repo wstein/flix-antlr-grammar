@@ -90,6 +90,19 @@ class ProjectionTest {
     }
 
     @Test
+    fun `nested arrow results retain their own effects`() {
+        val outer = find(projected("eff E { def op(): (Int32 -> Int32 -> Int32 \\ IO \\ Console) }"), "ArrowType")
+        assertEquals(4, outer.children.size)
+        val outerEffect = outer.children.last()
+        assertEquals("Console", outerEffect.start.text)
+        val inner = outer.children[2]
+        assertEquals("ArrowType", inner.kind)
+        assertEquals(4, inner.children.size)
+        val innerEffect = inner.children.last()
+        assertEquals("IO", innerEffect.start.text)
+    }
+
+    @Test
     fun `operation type operators preserve projected structure`() {
         val arrow = find(projected("eff E { def op(): Int32 -> Int32 \\ IO }"), "OperationArrowType")
         assertEquals("operator", arrow.children[1].kind)

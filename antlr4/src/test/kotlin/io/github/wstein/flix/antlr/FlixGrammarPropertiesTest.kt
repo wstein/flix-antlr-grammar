@@ -237,11 +237,14 @@ class FlixGrammarPropertiesTest {
         // The arrow is right-associative: `a -> (b -> c)`.
         val arrow = parseType("a -> b -> c")
         assertEquals("ArrowType", shape(arrow))
-        assertEquals("ArrowType", shape(arrow.getChild(arrow.childCount - 1)))
+        val result = arrow.getChild(arrow.childCount - 1) as FlixParser.TypeAndEffectContext
+        assertEquals("ArrowType", shape((result.type(0) as FlixParser.UnascribedTypeContext).typeOperators()))
 
-        // The effect annotation is looser still: in `a -> b \ ef` the effect covers the arrow.
-        assertEquals("EffectAnnotatedType", shape(parseType("a -> b \\ ef")))
-        assertTrue("ArrowType" in childShapes(parseType("a -> b \\ ef")))
+        // An arrow result carries its effect after its complete type.
+        val effectArrow = parseType("a -> b \\ ef")
+        assertEquals("ArrowType", shape(effectArrow))
+        val effectResult = effectArrow.getChild(effectArrow.childCount - 1) as FlixParser.TypeAndEffectContext
+        assertTrue(effectResult.BACKSLASH() != null)
 
         // Unary is the tightest type operator.
         assertEquals("AndType", shape(parseType("not a and b")))

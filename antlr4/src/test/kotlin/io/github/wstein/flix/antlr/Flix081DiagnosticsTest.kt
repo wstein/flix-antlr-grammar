@@ -34,6 +34,13 @@ class Flix081DiagnosticsTest {
             Executable { assertTrue(errors("eff E { def op(): Int32 -> Int32 \\ IO \\ IO }") > 0) },
             Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 : Type \\ IO }")) },
             Executable { assertEquals(0, errors("eff E { def op(): Int32 -> (Int32 -> Int32 \\ IO) \\ IO }")) },
+            Executable { assertTrue(errors("eff E { def op(): Int32 -> (Int32 -> Int32 \\ IO \\ IO) \\ IO }") > 0) },
+            Executable { assertEquals(0, errors("eff E { def op(): Int32 -> (Int32 -> Int32 : Type \\ IO) \\ IO }")) },
+            Executable { assertEquals(0, errors("eff E { def op(): List[Int32 -> Int32 : Type \\ IO] }")) },
+            Executable { assertTrue(errors("eff E { def op(): List[Int32 -> Int32 \\ IO \\ IO] }") > 0) },
+            Executable {
+                assertTrue(errors("eff E { def op(): Int32 -> (Int32 -> Int32 : Type \\ IO \\ IO) \\ IO }") > 0)
+            },
             Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 -> Int32 \\ IO \\ IO }")) },
             Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 -> Int32 : Type \\ IO \\ IO }")) },
             Executable { assertTrue(errors("eff E { def op(): Int32 -> Int32 -> Int32 \\ IO \\ IO \\ IO }") > 0) },
