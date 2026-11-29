@@ -159,7 +159,7 @@ effDeclaration
     ;
 
 opDeclaration
-    : declPrefix DEF definitionName formalParams? COLON operationType withClause?
+    : declPrefix DEF definitionName (typeParams INVALID_OPERATION_TYPE_PARAMETERS)? formalParams? COLON operationType withClause?
     ;
 
 // Parser2 rejects an effect annotation on an operation itself, while an arrow's

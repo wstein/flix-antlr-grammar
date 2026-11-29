@@ -5,6 +5,9 @@ options {
 }
 
 tokens {
+    // Never emitted: lets the parser report illegal operation type parameters without
+    // discarding the following parameter list and return type during recovery.
+    INVALID_OPERATION_TYPE_PARAMETERS,
     // Whitespace-sensitive tokens classified by FlixLexerBase
     COLON_COLON_TIGHT,
     ARROW_WS,
