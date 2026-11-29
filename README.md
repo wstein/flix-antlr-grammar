@@ -5,7 +5,7 @@
 [![ANTLR](https://img.shields.io/badge/ANTLR-4.13.2-c92a2a.svg)](https://www.antlr.org)
 [![Java](https://img.shields.io/badge/Java-21%2B-orange.svg)](https://adoptium.net)
 [![Gradle](https://img.shields.io/badge/Gradle-9.6.1-02303A.svg?logo=gradle&logoColor=white)](https://gradle.org)
-[![Flix](https://img.shields.io/badge/Flix-0.80.0-blueviolet.svg)](https://flix.dev)
+[![Flix](https://img.shields.io/badge/Flix-0.81.0-blueviolet.svg)](https://flix.dev)
 [![Corpus](https://img.shields.io/badge/corpus%20parse%20rate-100%25-brightgreen.svg)](fixtures/corpus-baseline.json)
 
 An [ANTLR4](https://www.antlr.org) grammar for the [Flix](https://flix.dev) programming
@@ -14,10 +14,10 @@ from prose documentation.
 
 ## Status
 
-The current grammar adds the Flix 0.80 `val` keyword and module-value syntax. The compiler
-front end recognizes the declaration, but field references can still fail later in the compiler;
-parsing is not a claim of usable static fields. The published 0.80 snapshot gate and its two
-specifically accepted recovery differences are described in [conformance](docs/CONFORMANCE.md).
+The grammar targets Flix 0.81 syntax and includes the Flix 0.80 `val` keyword and module-value
+syntax. The compiler front end recognizes the declaration, but field references can still fail
+later in the compiler; parsing is not a claim of usable static fields. The automated conformance
+gate and CI corpus remain pinned to 0.80, as described in [conformance](docs/CONFORMANCE.md).
 
 **Corpus parse rate: 100% of the syntactically valid corpus, the same on both targets.** The
 Flix repository ships deliberately-truncated fixtures for its own resiliency tests; those are
