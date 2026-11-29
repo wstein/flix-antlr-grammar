@@ -74,6 +74,9 @@ works too: `npm install "@wstein/flix-antlr-grammar@git+https://github.com/wstei
 | `@wstein/flix-antlr-grammar/FlixLexerBase.ts` | lexer base class for the antlr-ng target |
 
 The grammars carry Java actions; see `tools/gen-antlr-ng.mjs` for the TypeScript conversion.
+The Pages tarball contains only the root package files, not the complete TypeScript target.
+Generate and compile that target from a complete checkout using the commands below; its
+`antlr-ng/package.json` declares `dist/index.*` entry points that are not generated.
 
 To release: bump `version` in `package.json`, merge, then push the tag `v<version>`. The Pages
 workflow refuses a tag that differs from `package.json`, and refuses to change a published version.
@@ -103,7 +106,7 @@ Requires JDK 21 or newer; the Gradle wrapper is checked in and pinned by checksu
 ./gradlew ktlintFormat     # apply the formatter
 ./gradlew ktlintCheck      # verify formatting and lint
 
-cd antlr-ng && npm install && npm run build
+cd antlr-ng && npm ci && npm run generate && npm run build
 ```
 
 ## Verification
