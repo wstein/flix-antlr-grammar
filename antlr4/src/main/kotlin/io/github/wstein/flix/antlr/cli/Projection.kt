@@ -132,6 +132,15 @@ object Projection {
             "RvAndType",
             "RvAddSubType",
             "ArrowType",
+            "OperationUnaryType",
+            "OperationAndType",
+            "OperationOrType",
+            "OperationXorType",
+            "OperationIntersectionType",
+            "OperationSumType",
+            "OperationRvAndType",
+            "OperationRvAddSubType",
+            "OperationArrowType",
         )
 
     /** The native kind of a synthesised operator node; the map sends it to `Operator`. */
@@ -169,7 +178,7 @@ object Projection {
     ): Node {
         val children = arrow.children.toMutableList()
         val result = children.lastOrNull()
-        if (result?.kind == "ArrowType") {
+        if (result != null && result.kind in setOf("ArrowType", "OperationArrowType")) {
             children[children.lastIndex] = attachArrowEffect(result, effect)
         } else {
             children += effect

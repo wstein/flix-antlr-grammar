@@ -90,6 +90,14 @@ class ProjectionTest {
     }
 
     @Test
+    fun `operation type operators preserve projected structure`() {
+        val arrow = find(projected("eff E { def op(): Int32 -> Int32 \\ IO }"), "OperationArrowType")
+        assertEquals("operator", arrow.children[1].kind)
+        val binary = find(projected("eff E { def op(): a + b }"), "OperationSumType")
+        assertEquals("operator", binary.children[1].kind)
+    }
+
+    @Test
     fun `labelled alternatives are keyed by label, unlabelled rules by rule name`() {
         val root = projected("def f(x: Int32): Int32 = x + 1")
         val declaration =
