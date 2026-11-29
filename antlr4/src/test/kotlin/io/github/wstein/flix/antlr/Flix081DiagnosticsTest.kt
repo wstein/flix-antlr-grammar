@@ -29,6 +29,19 @@ class Flix081DiagnosticsTest {
     }
 
     @Test
+    fun arrowResultAllowsOneEffectAfterKindAscription() {
+        assertAll(
+            Executable { assertTrue(errors("eff E { def op(): Int32 -> Int32 \\ IO \\ IO }") > 0) },
+            Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 : Type \\ IO }")) },
+            Executable { assertEquals(0, errors("eff E { def op(): Int32 -> (Int32 -> Int32 \\ IO) \\ IO }")) },
+            Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 -> Int32 \\ IO \\ IO }")) },
+            Executable { assertEquals(0, errors("eff E { def op(): Int32 -> Int32 -> Int32 : Type \\ IO \\ IO }")) },
+            Executable { assertTrue(errors("eff E { def op(): Int32 -> Int32 -> Int32 \\ IO \\ IO \\ IO }") > 0) },
+            Executable { assertTrue(errors("eff E { def op(): Int32 -> Int32 : Type \\ IO \\ IO }") > 0) },
+        )
+    }
+
+    @Test
     fun illegalOperationParametersKeepFollowingStructure() {
         val source = "eff E { def op[a](x: a): a def next(): Unit }"
         val lexer = FlixLexer(CharStreams.fromString(source))
@@ -60,6 +73,7 @@ class Flix081DiagnosticsTest {
             "restrictable enum E[s](Int32)",
             "eff E { def op(): Unit }",
             "eff E[a] { def op(x: a): a }",
+            "eff E { def op(): Int32 -> Int32 }",
             "eff E { def op(): Int32 -> Int32 \\ IO }",
             "eff E { def op(): (Int32 -> Int32 \\ IO) }",
         )) {

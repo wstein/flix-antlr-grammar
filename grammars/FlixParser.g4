@@ -178,9 +178,15 @@ operationTypeOperators
     | operationTypeOperators ( PLUS | MINUS ) operationTypeOperators            # OperationSumType
     | operationTypeOperators RVAND operationTypeOperators                       # OperationRvAndType
     | operationTypeOperators ( RVADD | RVSUB ) operationTypeOperators            # OperationRvAddSubType
-    | <assoc=right> operationTypeOperators ARROW_WS typeOperators                 # OperationArrowType
+    | <assoc=right> operationTypeOperators ARROW_WS operationTypeResult           # OperationArrowType
     | primaryType typeArgs+                                                     # OperationApplyType
     | primaryType                                                               # OperationSimpleType
+    ;
+
+// Each arrow result owns at most one effect, after its complete (possibly
+// kind-ascribed) type. A subsequent backslash belongs to the operation.
+operationTypeResult
+    : operationType ( BACKSLASH operationType )?
     ;
 
 // =====================================================================

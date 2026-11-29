@@ -98,6 +98,13 @@ class ProjectionTest {
     }
 
     @Test
+    fun `operation arrow effect follows the ascribed result`() {
+        val arrow = find(projected("eff E { def op(): Int32 -> Int32 : Type \\ IO }"), "OperationArrowType")
+        val result = find(arrow, "operationTypeResult")
+        assertEquals(listOf("OperationAscribeType", "OperationPlainType"), result.children.map { it.kind })
+    }
+
+    @Test
     fun `labelled alternatives are keyed by label, unlabelled rules by rule name`() {
         val root = projected("def f(x: Int32): Int32 = x + 1")
         val declaration =

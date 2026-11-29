@@ -217,7 +217,8 @@
     "enumDeclarationTail",
     "instanceMember",
     "traitMember",
-    "typeAndEffect"
+    "typeAndEffect",
+    "operationTypeResult"
   ],
   "notes": {
     "declaration": "A wrapper around every declaration together with its doc, annotations and modifiers, where the reference makes those direct children of Decl.Def. Transparent at arity <= 1 and spliced by `declPrefix` otherwise.",
@@ -237,7 +238,8 @@
     "holeIdentifier": "Synthetic identifier for a named or variable hole. Its span covers the entire native token including the question mark, as in the reference.",
     "HoleVariablePrimary": "Transparent wrapper: the projected holeIdentifier appears as Ident under the parent.",
     "annotationList": "Optional nonempty annotations are explicit list nodes; absent lists create no node. Annotation names remain unconstrained parser input.",
-    "modifierList": "Optional nonempty modifiers are explicit list nodes. Individual modifier tokens remain unprojected, so a present list stays even when its ignored modifier children disappear."
+    "modifierList": "Optional nonempty modifiers are explicit list nodes. Individual modifier tokens remain unprojected, so a present list stays even when its ignored modifier children disappear.",
+    "operationTypeResult": "An arrow result groups its type and optional effect; both belong to the arrow, not to a separate canonical node."
   },
   "elide": []
 }

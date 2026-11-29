@@ -8,7 +8,7 @@ Constraints such as duplicate modifiers, non-linear patterns and unknown annotat
 parse here and are rejected by a later validation pass, mirroring how the reference
 compiler separates `Parser2` from `Weeder2`.
 
-Parser rules: 95 · lexer rules: 135
+Parser rules: 96 · lexer rules: 135
 
 ## Parser rules
 
@@ -262,9 +262,17 @@ operationTypeOperators
     | operationTypeOperators ( PLUS | MINUS ) operationTypeOperators
     | operationTypeOperators RVAND operationTypeOperators
     | operationTypeOperators ( RVADD | RVSUB ) operationTypeOperators
-    | <assoc=right> operationTypeOperators ARROW_WS typeOperators
+    | <assoc=right> operationTypeOperators ARROW_WS operationTypeResult
     | primaryType typeArgs+
     | primaryType
+    ;
+```
+
+### `operationTypeResult`
+
+```antlr
+operationTypeResult
+    : operationType ( BACKSLASH operationType )?
     ;
 ```
 
