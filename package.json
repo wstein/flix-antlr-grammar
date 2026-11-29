@@ -1,7 +1,7 @@
 {
   "name": "@wstein/flix-antlr-grammar",
-  "version": "0.80.0",
-  "description": "ANTLR4 grammar for Flix 0.80: lexer and parser sources plus the antlr-ng lexer base class, for tools that generate their own parser",
+  "version": "0.81.0",
+  "description": "ANTLR4 grammar for Flix 0.81: lexer and parser sources plus the antlr-ng lexer base class, for tools that generate their own parser",
   "license": "Apache-2.0",
   "repository": "github:wstein/flix-antlr-grammar",
   "files": [
