@@ -129,14 +129,6 @@
   },
   {
     "lane": "oracle_conformance",
-    "fixture": "operator-error.json",
-    "path": "fixtures/negative/operator-error.flix.Root[0].Decl.Def[3].Expr.Block[0]",
-    "expected": "Expr.Binary",
-    "actual": "Expr.Literal",
-    "reason": "kind"
-  },
-  {
-    "lane": "oracle_conformance",
     "fixture": "trailing-dot.json",
     "path": "fixtures/negative/trailing-dot.flix.Root[0].Decl.Def[3]",
     "expected": "QName",

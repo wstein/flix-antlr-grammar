@@ -138,7 +138,8 @@
     "OperationArrowType": "Type.Binary",
     "OperationUnaryType": "Type.Unary",
     "OperationApplyType": "Type.Apply",
-    "OperationAscribeType": "Type.Ascribe"
+    "OperationAscribeType": "Type.Ascribe",
+    "missingBinaryExpr": "Expr.Binary"
   },
   "ignored": [
     "BlockPrimary",

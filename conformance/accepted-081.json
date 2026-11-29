@@ -22,7 +22,6 @@
       "identifier__reserved-val.json|fixtures/negative/identifier__reserved-val.flix|arity",
       "lexical__bang-caret-dollar-have-no-standalone-meaning.json|fixtures/negative/lexical__bang-caret-dollar-have-no-standalone-meaning.flix.Root[0]|arity",
       "lexical__bang-caret-dollar-have-no-standalone-meaning.json|fixtures/negative/lexical__bang-caret-dollar-have-no-standalone-meaning.flix|arity",
-      "operator-error.json|fixtures/negative/operator-error.flix.Root[0].Decl.Def[3].Expr.Block[0]|kind",
       "trailing-dot.json|fixtures/negative/trailing-dot.flix.Root[0].Decl.Def[3]|kind",
       "types__effect-annotation-wrong-slash.json|fixtures/negative/types__effect-annotation-wrong-slash.flix.Root[0]|arity",
       "types__missing-extensible-tail.json|fixtures/negative/types__missing-extensible-tail.flix.Root[0]|arity",

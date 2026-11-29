@@ -5,6 +5,9 @@ import { FlixParser } from "../src/generated/FlixParser.js";
 
 describe("Flix 0.81 parser diagnostics", () => {
     for (const [source, rejected] of [
+            ["def f(): Int32 = { 1 2 }", true],
+            ["def f(): Bool = { false true }", true],
+            ["def f(): Int32 = { 1 + 2 }", false],
             ["enum E(Int32) { case C }", true],
             ["eff E { def op[a](x: a): a def next(): Unit }", true],
             ["eff E { def op(): Unit \\ IO }", true],
