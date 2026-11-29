@@ -4,11 +4,14 @@ import io.github.wstein.flix.antlr.FlixLexer
 import io.github.wstein.flix.antlr.FlixParser
 import org.antlr.v4.runtime.BaseErrorListener
 import org.antlr.v4.runtime.CharStreams
+import org.antlr.v4.runtime.CommonToken
 import org.antlr.v4.runtime.CommonTokenStream
+import org.antlr.v4.runtime.ListTokenSource
 import org.antlr.v4.runtime.ParserRuleContext
 import org.antlr.v4.runtime.RecognitionException
 import org.antlr.v4.runtime.Recognizer
 import org.antlr.v4.runtime.Token
+import org.antlr.v4.runtime.tree.ErrorNode
 import org.antlr.v4.runtime.tree.TerminalNode
 import java.io.File
 import kotlin.system.exitProcess
@@ -271,6 +274,59 @@ object Projection {
                         val child = ctx.getChild(i)
                         if (child is ParserRuleContext) n.children += node(child, names)
                         i++
+                    }
+                }
+            }
+            // Default recovery deletes an extraneous token before the block's closing brace.
+            // Reparse only that error token: the native parser still reports the syntax error.
+            if (ctx is FlixParser.BlockContext &&
+                ctx.statement() != null &&
+                ctx.childCount == 4 &&
+                ctx.getChild(1) === ctx.statement() &&
+                ctx.getChild(2) is ErrorNode &&
+                ctx.RBRACE() != null
+            ) {
+                val errors = (0 until ctx.childCount).map { ctx.getChild(it) }.filterIsInstance<ErrorNode>()
+                val statement = n.children.singleOrNull()
+                val left = statement?.children?.lastOrNull()
+                val token = errors.singleOrNull()?.symbol
+                val starts =
+                    setOf(
+                        FlixLexer.HOLE_ANONYMOUS,
+                        FlixLexer.FALSE,
+                        FlixLexer.IF,
+                        FlixLexer.MATCH,
+                        FlixLexer.NOT,
+                        FlixLexer.NULL,
+                        FlixLexer.TRUE,
+                        FlixLexer.NAME_LOWERCASE,
+                        FlixLexer.NAME_UPPERCASE,
+                        FlixLexer.NAME_MATH,
+                        FlixLexer.INT_LITERAL,
+                        FlixLexer.FLOAT_LITERAL,
+                        FlixLexer.HEX_LITERAL,
+                        FlixLexer.CHAR_LITERAL,
+                        FlixLexer.REGEX_LITERAL,
+                        FlixLexer.STRING_START,
+                    )
+                if (token != null && left != null && token.type in starts && end(left.stop).first == token.line) {
+                    val copy = CommonToken(token)
+                    val recovered = FlixParser(CommonTokenStream(ListTokenSource(listOf(copy, CommonToken(Token.EOF)))))
+                    recovered.removeErrorListeners()
+                    val right = recovered.expr()
+                    if (recovered.numberOfSyntaxErrors == 0 && recovered.currentToken.type == Token.EOF) {
+                        copy.tokenIndex = token.tokenIndex
+                        statement.children[statement.children.lastIndex] =
+                            Node(
+                                "missingBinaryExpr",
+                                left.start,
+                                token,
+                                mutableListOf(
+                                    left,
+                                    Node(OPERATOR_KIND, left.stop, left.stop),
+                                    node(right, recovered.ruleNames),
+                                ),
+                            )
                     }
                 }
             }

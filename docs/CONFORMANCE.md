@@ -90,9 +90,8 @@ same schema-9 runner, published fixture identities and canonical denominators.
 | 135 common paths / structure port | 1244 / 2010 | 62% | 98 | 93% | 31 |
 
 The current 0.80 sets gate independently: the 168-fixture set records the remaining structural
-identities in `remaining-divergences.json` (23 after preserving declarations following invalid
-numeric bodies), with canonical depth floor 67% and walk depth 94%. The 135 common paths record
-12 divergences, canonical depth floor 62% and walk depth 93%. Their current canonical denominators are 2434 and 2010. The table above records the
+identities in `remaining-divergences.json` (22 after recovering missing binary operators), with canonical depth floor 67% and walk depth 94%. The 135 common paths record
+11 divergences, canonical depth floor 62% and walk depth 93%. Their current canonical denominators are 2434 and 2010. The table above records the
 historical 0.79 measurement. The two reserved-`val` recovery identities remain accepted.
 `conformance/legacy-fixture-paths.json` records all 135 surviving paths and the one
 retired trait-law fixture out of the original 136, including its replacement.
@@ -106,10 +105,15 @@ against a separate identity set. The data digest is
 `548bd3520f0eeb3eb14f3798896e9032b4fca045c33fbaad1bdb050e182a32f7`.
 `FLIX_SPEC_081_DATA` and `FLIX_SPEC_081_RUNNER` may select local copies of these exact bytes.
 
-The current check fails on the unapproved `MissingBinaryOperator` shape. Its accepted
-identities comprise the existing 0.80 identities and the two individually approved
+The check accepts the surviving 0.80 identities and the two individually approved
 0.81 recovery shapes in `approved-081-recovery.json`; the count and depth floors do
 not permit additional differences. The independent 0.80 gates remain in force.
+
+For a single extraneous expression token before a block closing brace, the projection
+reparses that native error token and places it as the right operand of a synthetic
+binary node. The JVM and TypeScript parsers remain unchanged and still reject the
+input. This only adjusts the conformance projection; it does not claim native recovery
+shape, error diagnostic, or token-accounting equivalence.
 
 ## Projection and claim boundaries
 

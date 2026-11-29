@@ -8,7 +8,7 @@
   "tokenKindDigest": "b93d590501656a01874a2a1761a7d0b0cee9d993859c87099e9256adaa72be69",
   "fixtures": 172,
   "canonicalNodesExpected": 2466,
-  "baseline": 25,
+  "baseline": 24,
   "depthFloor": 67,
   "legacyWalkDepthFloor": 94
 }

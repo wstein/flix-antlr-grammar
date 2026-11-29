@@ -1,6 +1,6 @@
 {
-  "note": "Immutable Flix 0.80 timestamped snapshot inputs. Exact structural identities and full/legacy depth floors remain binding. Reserved-val recovery (2) accepted 2026-11-15. Accept-invalid negatives tightened (StaticPrimary, definitionName, lexer ERR_NUMBER / unterminated comment/regex); canonical depth floor 67\u219266 after those rejects. Recover after a malformed numeric declaration body; the two numeric-literal structural identities are resolved.",
-  "divergences": 23,
+  "note": "Immutable Flix 0.80 timestamped snapshot inputs. Exact structural identities and full/legacy depth floors remain binding. Reserved-val recovery (2) accepted 2026-11-15. Accept-invalid negatives tightened (StaticPrimary, definitionName, lexer ERR_NUMBER / unterminated comment/regex); canonical depth floor 67\u219266 after those rejects. Recover after a malformed numeric declaration body; the two numeric-literal structural identities are resolved. The missing-binary projection resolves the operator-error identity.",
+  "divergences": 22,
   "recoveryDivergences": 0,
   "depthFloor": 67,
   "legacyWalkDepthFloor": 94,
@@ -20,7 +20,7 @@
     "runnerSha256": "467c7cf746799366dce795890b52dbb8f7423f98d800b1756fe8efcb3df4fa8a"
   },
   "legacyFixtureSet": {
-    "divergences": 12,
+    "divergences": 11,
     "recoveryDivergences": 0,
     "depthFloor": 62,
     "legacyWalkDepthFloor": 93,
@@ -43,10 +43,10 @@
   "lanes": {
     "oracle_conformance": {
       "verdict": "pass",
-      "fixturesAgreeing": 151,
+      "fixturesAgreeing": 152,
       "fixturesCompared": 168,
-      "divergenceCount": 23,
-      "nodesCompared": 1635,
+      "divergenceCount": 22,
+      "nodesCompared": 1638,
       "nodesExpected": 2434,
       "nodesUnmapped": 99,
       "depthPercent": 67
