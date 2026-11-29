@@ -8,9 +8,12 @@ changed.
 
 The root npm package contains the grammar sources and TypeScript lexer base.
 The GitHub Release workflow produces the JVM JAR and application ZIP; the Pages
-workflow publishes the root npm package tarball. The TypeScript target is a
-separate source package. Consumers using a GitHub codeload commit pin must
-update that pin separately; a tag does not update their lockfile.
+workflow publishes only the root npm grammar tarball. Generate and compile the
+TypeScript target from a complete repository checkout; `antlr-ng` uses the
+sibling `tools/` and `grammars/` directories. Its declared `dist/index.*`
+entry points are not generated, so it is not a separate installable distribution.
+Consumers using a GitHub codeload commit pin must update that pin separately; a
+tag does not update their lockfile.
 
 The existing automated conformance gate and CI corpus are pinned to Flix 0.80.
 The 0.81 conformance gate and the missing binary operator diagnostic remain
