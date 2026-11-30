@@ -54,6 +54,7 @@ weeder: `pub pub sealed def` parses, and reporting it is a validation concern.
 
 ## Use from npm projects
 
+The grammar has its own release version, independent of the Flix version it targets.
 The repository root is also an npm package (`@wstein/flix-antlr-grammar`) that ships only the grammar
 sources and the antlr-ng lexer base class, so other tools can generate their own parser without
 copying files. Each release tag `v<version>` is published to GitHub Pages as an immutable tarball:
@@ -78,8 +79,9 @@ The Pages tarball contains only the root package files, not the complete TypeScr
 Generate and compile that target from a complete checkout using the commands below; its
 `antlr-ng/package.json` declares `dist/index.*` entry points that are not generated.
 
-To release: bump `version` in `package.json`, merge, then push the tag `v<version>`. The Pages
-workflow refuses a tag that differs from `package.json`, and refuses to change a published version.
+To release: align the versions in `package.json`, `gradle.properties`, `antlr-ng/package.json` and
+its lockfile, merge, then push the tag `v<version>`. The Pages and GitHub Release workflows reject
+a tag that differs from `package.json`; Pages also refuses to change a published version.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 {
   "name": "@wstein/flix-antlr-ng",
-  "version": "0.81.0",
+  "version": "0.1.0",
   "description": "Flix antlr-ng (TypeScript) grammar target",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
