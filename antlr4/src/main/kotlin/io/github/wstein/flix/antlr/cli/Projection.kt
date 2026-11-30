@@ -327,6 +327,7 @@ object Projection {
                                     node(right, recovered.ruleNames),
                                 ),
                             )
+                        n.children[n.children.indexOf(statement)] = statement.copy(stop = token)
                     }
                 }
             }

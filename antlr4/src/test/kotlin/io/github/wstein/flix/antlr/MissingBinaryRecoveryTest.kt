@@ -47,6 +47,54 @@ class MissingBinaryRecoveryTest {
     }
 
     @Test
+    fun recoveredOperandExtendsStatementSpansAndOwnsPrecedingComment() {
+        val tree = projected("def f(): Int32 = { 0; 1 /* note */ 2 }")
+        val binary = nodes(tree).single { it.kind == "missingBinaryExpr" }
+        val statement = nodes(tree).single { it.kind == "statement" && binary in it.children }
+        assertEquals(2, statement.children.size)
+        assertEquals(
+            "0",
+            statement.children
+                .first()
+                .start.text,
+        )
+        assertEquals("2", statement.stop.text)
+
+        fun checkAncestors(node: Projection.Node): Boolean {
+            val contains = node === binary || node.children.any(::checkAncestors)
+            if (contains) assertTrue(node.stop.tokenIndex >= binary.stop.tokenIndex, node.kind)
+            return contains
+        }
+        assertTrue(checkAncestors(tree))
+        val comment = nodes(binary).single { it.kind == "plainComment" }
+        val owner = nodes(binary).single { comment in it.children }
+        val commentIndex = owner.children.indexOf(comment)
+        assertTrue(commentIndex >= 0 && commentIndex + 1 < owner.children.size)
+        assertEquals("2", owner.children[commentIndex + 1].start.text)
+    }
+
+    @Test
+    fun nestedStatementsContainRecoveredOperandAndComment() {
+        for (source in listOf(
+            "def f(): Int32 = { 0; 9; 1 /* note */ 2 }",
+            "def f(): Int32 = { { 0; 1 /* note */ 2 } }",
+        )) {
+            val tree = projected(source)
+            val binary = nodes(tree).single { it.kind == "missingBinaryExpr" }
+
+            fun check(node: Projection.Node): Boolean {
+                val contains = node === binary || node.children.any(::check)
+                if (contains) assertTrue(node.stop.tokenIndex >= binary.stop.tokenIndex, node.kind)
+                return contains
+            }
+            assertTrue(check(tree))
+            val comment = nodes(binary).single { it.kind == "plainComment" }
+            val owner = nodes(binary).single { comment in it.children }
+            assertEquals("2", owner.children[owner.children.indexOf(comment) + 1].start.text)
+        }
+    }
+
+    @Test
     fun malformedTupleRetainsEnclosingBlock() {
         val source = "def f(): Unit = { (1, 2\n}"
         val tree = projected(source)
@@ -56,8 +104,10 @@ class MissingBinaryRecoveryTest {
 
     @Test
     fun sameLineLetRecoversAsMissingSemicolon() {
-        val tree = projected("def f(): Int32 = { 1 let x = 2; x }")
-        assertTrue(nodes(tree).none { it.kind == "missingBinaryExpr" })
+        val source = "def f(): Int32 = { 1 let x = 2; x }"
+        val (parser, _) = parse(source)
+        assertTrue(parser.numberOfSyntaxErrors > 0)
+        val tree = projected(source)
         assertTrue(nodes(tree).none { it.kind == "missingBinaryExpr" })
     }
 
