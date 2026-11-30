@@ -44,6 +44,9 @@ jobs:
           # Reject a tampered or hand-edited wrapper before it can run.
           validate-wrappers: true
 
+      - name: Verify release version and tag guards
+        run: python3 -m unittest scripts/test_release_version.py
+
       - name: Check formatting and lint
         run: ./gradlew ktlintCheck
 
