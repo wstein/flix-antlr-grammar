@@ -46,7 +46,7 @@ class ReleaseVersionTest(unittest.TestCase):
     def test_qualified_tag_does_not_resolve_a_branch(self):
         with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary) / 'repo'
-            subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-checkout', str(ROOT), str(repo)], check=True)
+            subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-tags', '--no-checkout', str(ROOT), str(repo)], check=True)
             def git(*args):
                 return subprocess.run(['git', '-C', str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
             tag_commit = git('rev-parse', 'HEAD')
