@@ -49,7 +49,13 @@ class ReleaseVersionTest(unittest.TestCase):
             subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-checkout', str(ROOT), str(repo)], check=True)
             def git(*args):
                 return subprocess.run(['git', '-C', str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
-            tag_commit, branch_commit = git('rev-parse', 'HEAD'), git('rev-parse', 'HEAD^')
+            tag_commit = git('rev-parse', 'HEAD')
+            original = subprocess.run(['git', '-C', str(repo), 'cat-file', 'commit', tag_commit],
+                                      capture_output=True, check=True).stdout
+            # Create a distinct valid commit object without changing Git identity or needing history.
+            branch_commit = subprocess.run(['git', '-C', str(repo), 'hash-object', '-t', 'commit', '-w', '--stdin'],
+                                           input=original + b'\nfixture branch\n', capture_output=True,
+                                           check=True).stdout.decode().strip()
             git('update-ref', 'refs/heads/v0.1.0', branch_commit)
             missing = subprocess.run(['git', '-C', str(repo), 'show-ref', '--verify', '--quiet',
                                       'refs/tags/v0.1.0'], check=False)
