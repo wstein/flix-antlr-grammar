@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -26,17 +27,37 @@ class ReleaseVersionTest(unittest.TestCase):
 
     def check_tag_guard(self, workflow_name):
         workflow = (ROOT / '.github/workflows' / workflow_name).read_text()
-        self.assertIn('ref: ${{ inputs.tag || github.ref_name }}', workflow)
-        start = workflow.index('      - name: Tag must match package.json\n        run: |\n')
+        self.assertIn('ref: refs/tags/${{ inputs.tag || github.ref_name }}', workflow)
+        self.assertIn('RELEASE_TAG: ${{ inputs.tag || github.ref_name }}', workflow)
+        start = workflow.index('      - name: Tag must match package.json\n')
         body = workflow[start:].split('        run: |\n', 1)[1].split('\n      - name:', 1)[0]
         guard = '\n'.join(line[10:] for line in body.splitlines())
-        guard = guard.replace('${{ inputs.tag || github.ref_name }}', '$TEST_TAG')
+        self.assertNotIn('${{', guard)
         version = json.loads((ROOT / 'package.json').read_text())['version']
-        for tag, expected in [(f'v{version}', 0), (f'v{version}-other', 1), (version, 1)]:
+        for tag, expected in [(f'v{version}', 0), (f'v{version}-other', 1), (version, 1), ('', 1), (None, 1)]:
+            env = {'PATH': os.environ['PATH']}
+            if tag is not None:
+                env['RELEASE_TAG'] = tag
             result = subprocess.run(['bash', '-e', '-c', guard], cwd=ROOT,
-                                    env={'PATH': os.environ['PATH'], 'TEST_TAG': tag},
+                                    env=env,
                                     capture_output=True, text=True)
-            self.assertEqual(result.returncode, expected, (tag, result.stderr))
+            self.assertEqual(result.returncode, expected, (workflow_name, tag, result.stderr))
+
+    def test_qualified_tag_does_not_resolve_a_branch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary) / 'repo'
+            subprocess.run(['git', 'clone', '--quiet', '--shared', '--no-checkout', str(ROOT), str(repo)], check=True)
+            def git(*args):
+                return subprocess.run(['git', '-C', str(repo), *args], capture_output=True, text=True, check=True).stdout.strip()
+            tag_commit, branch_commit = git('rev-parse', 'HEAD'), git('rev-parse', 'HEAD^')
+            git('update-ref', 'refs/heads/v0.1.0', branch_commit)
+            missing = subprocess.run(['git', '-C', str(repo), 'show-ref', '--verify', '--quiet',
+                                      'refs/tags/v0.1.0'], check=False)
+            self.assertNotEqual(missing.returncode, 0)
+            git('update-ref', 'refs/tags/v0.1.0', tag_commit)
+            self.assertEqual(git('rev-parse', 'refs/tags/v0.1.0'), tag_commit)
+            self.assertEqual(git('rev-parse', 'refs/heads/v0.1.0'), branch_commit)
+            self.assertNotEqual(tag_commit, branch_commit)
 
 
 if __name__ == '__main__':
